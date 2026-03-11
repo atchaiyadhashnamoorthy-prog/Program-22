@@ -1,0 +1,36 @@
+class Solution:
+    def findUnion(self, a, b):
+        i, j = 0, 0
+        n, m = len(a), len(b)
+        result = []
+        
+        # Helper function to add element only if it's unique
+        def add_unique(val):
+            if not result or result[-1] != val:
+                result.append(val)
+
+        # Traverse both arrays
+        while i < n and j < m:
+            if a[i] < b[j]:
+                add_unique(a[i])
+                i += 1
+            elif b[j] < a[i]:
+                add_unique(b[j])
+                j += 1
+            else:
+                # Elements are equal
+                add_unique(a[i])
+                i += 1
+                j += 1
+        
+        # Add remaining elements from array a
+        while i < n:
+            add_unique(a[i])
+            i += 1
+            
+        # Add remaining elements from array b
+        while j < m:
+            add_unique(b[j])
+            j += 1
+            
+        return result
